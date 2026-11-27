@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VR Magi: The Rune Realms</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #070913; color: #e2e8f0; overflow: hidden; }
+    #ui-overlay {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; z-index: 10;
+      background: radial-gradient(circle at center, rgba(18, 26, 54, 0.85), rgba(5, 7, 15, 0.96));
+      transition: opacity 0.6s ease;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.9); border: 1px solid #38bdf8;
+      box-shadow: 0 0 35px rgba(56, 189, 248, 0.25); border-radius: 16px;
+      padding: 28px; width: 92%; max-width: 460px; text-align: center;
+    }
+    .logo-frame {
+      width: 180px; height: 180px; margin: 0 auto 16px; border-radius: 50%;
+      border: 2px solid #fbbf24; box-shadow: 0 0 25px rgba(251, 191, 36, 0.4);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      background: #0f172a; animation: pulseLogo 3s infinite ease-in-out;
+    }
+    .logo-frame img { width: 100%; height: 100%; object-fit: contain; }
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(251, 191, 36, 0.35); }
+      50% { transform: scale(1.04); box-shadow: 0 0 35px rgba(56, 189, 248, 0.6); }
+    }
+    h1 { font-size: 1.7rem; color: #fbbf24; letter-spacing: 1px; margin-bottom: 4px; }
+    p.sub { font-size: 0.9rem; color: #94a3b8; margin-bottom: 18px; }
+    .field { margin-bottom: 12px; text-align: left; }
+    label { display: block; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155;
+      background: #020617; color: #fff; font-size: 0.95rem;
+    }
+    .row { display: flex; gap: 10px; }
+    .row > div { flex: 1; }
+    button {
+      width: 100%; padding: 12px; margin-top: 10px; border: none; border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4); color: white;
+      font-weight: bold; font-size: 1rem; cursor: pointer; transition: transform 0.15s;
+    }
+    button:hover { transform: scale(1.02); }
+    #vr-btn-container { margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div id="ui-overlay">
+    <div class="card">
+      <div class="logo-frame">
+        <!-- Put your official VR Magi logo file in public/logo.png -->
+        <img id="official-logo" src="/logo.png" alt="VR Magi Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'color:#fbbf24;font-weight:bold;\'>VR MAGI<br/>RUNE REALMS</span>';" />
+      </div>
+      <h1>VR MAGI</h1>
+      <p class="sub">The Rune Realms • Meta Quest 2 / 3 / 3S</p>
+
+      <div class="field">
+        <label>Magi Username</label>
+        <input id="username" type="text" placeholder="Enter your wizard name..." value="AetherMagi" />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Wand Hand</label>
+          <select id="wand-hand">
+            <option value="right">Right Hand</option>
+            <option value="left">Left Hand</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Robe & Aura Color</label>
+          <select id="robe-color">
+            <option value="#3b82f6">Arcane Sapphire</option>
+            <option value="#ef4444">Pyromancer Crimson</option>
+            <option value="#10b981">Verdant Druid</option>
+            <option value="#a855f7">Void Amethyst</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Realm Weather</label>
+          <select id="weather-select">
+            <option value="clear">Starlit Clear</option>
+            <option value="rain">Arcane Storm</option>
+            <option value="snow">Frostfall Snow</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Hair / Hood Style</label>
+          <select id="hood-style">
+            <option value="hood">Archmage Hood</option>
+            <option value="crown">Rune Circlet</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="save-enter-btn">Save Magi & Enter Realm</button>
+      <div id="vr-btn-container"></div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

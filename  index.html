@@ -19,12 +19,12 @@
       padding: 28px; width: 92%; max-width: 460px; text-align: center;
     }
     .logo-frame {
-      width: 180px; height: 180px; margin: 0 auto 16px; border-radius: 50%;
-      border: 2px solid #fbbf24; box-shadow: 0 0 25px rgba(251, 191, 36, 0.4);
+      width: 200px; height: 200px; margin: 0 auto 16px; border-radius: 20px;
+      border: 2px solid #c084fc; box-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
       display: flex; align-items: center; justify-content: center; overflow: hidden;
       background: #0f172a; animation: pulseLogo 3s infinite ease-in-out;
     }
-    .logo-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .logo-frame img { width: 100%; height: 100%; object-fit: cover; }
     @keyframes pulseLogo {
       0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(251, 191, 36, 0.35); }
       50% { transform: scale(1.04); box-shadow: 0 0 35px rgba(56, 189, 248, 0.6); }
@@ -52,7 +52,6 @@
   <div id="ui-overlay">
     <div class="card">
       <div class="logo-frame">
-        <!-- Put your official VR Magi logo file in public/logo.png -->
         <img id="official-logo" src="/logo.png" alt="VR Magi Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'color:#fbbf24;font-weight:bold;\'>VR MAGI<br/>RUNE REALMS</span>';" />
       </div>
       <h1>VR MAGI</h1>
